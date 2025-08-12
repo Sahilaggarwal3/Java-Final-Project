@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <title th:text="${pageTitle}">Movies</title>
+</head>
+<body>
+    <main th:fragment="content" class="container mt-4">
+        <!-- Search Form -->
+        <div class="row mb-4">
+            <div class="col-md-8 mx-auto">
+                <form method="get" action="/">
+                    <div class="input-group">
+                        <input type="text" class="form-control" name="search" 
+                               th:value="${searchQuery}" placeholder="Search for movies...">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                        <a href="/" class="btn btn-outline-secondary">
+                            <i class="fas fa-times"></i> Clear
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Page Title -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 th:text="${pageTitle}">Movies</h2>
+                <hr>
+            </div>
+        </div>
+
+        <!-- Movies Grid -->
+        <div class="row">
+            <div class="col-md-6 col-lg-4 col-xl-3 mb-4" th:each="movie : ${movies}">
+                <div class="card movie-card h-100">
+                    <img th:src="${movieService.getImageUrl(movie.posterPath)}" 
+                         class="card-img-top poster-img" 
+                         th:alt="${movie.title}"
+                         onerror="this.src='/images/no-poster.jpg'">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title" th:text="${movie.title}">Movie Title</h5>
+                        <div class="mb-2">
+                            <span class="star-rating">
+                                <i class="fas fa-star"></i>
+                                <span th:text="${movie.voteAverage}">8.5</span>
+                            </span>
+                            <small class="text-muted ms-2" th:text="${movie.releaseDate}">2023</small>
+                        </div>
+                        <p class="card-text flex-grow-1" th:text="${#strings.abbreviate(movie.overview, 100)}">
+                            Movie description...
+                        </p>
+                        <div class="mt-auto">
+                            <a th:href="@{/movie/{id}(id=${movie.id})}" class="btn btn-primary">
+                                <i class="fas fa-eye"></i> View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- No Results -->
+        <div th:if="${movies.isEmpty()}" class="text-center py-5">
+            <i class="fas fa-film fa-3x text-muted mb-3"></i>
+            <h4>No movies found</h4>
+            <p class="text-muted">Try searching for something else or check back later.</p>
+            <a href="/" class="btn btn-primary">Back to Trending</a>
+        </div>
+    </main>
+</body>
+</html>
